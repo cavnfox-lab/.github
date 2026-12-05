@@ -1,0 +1,27 @@
+# Assign each new issue to the triage owner named in the repository variable
+# TRIAGE_ASSIGNEE (Settings > Secrets and variables > Actions > Variables).
+# Uses only the preinstalled gh CLI: no third-party actions, no checkout, no secrets.
+name: fork-triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  assign:
+    if: vars.TRIAGE_ASSIGNEE != ''
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Assign the triage owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          ASSIGNEE: ${{ vars.TRIAGE_ASSIGNEE }}
+        run: |
+          set -euo pipefail
+          [[ "$ASSIGNEE" =~ ^[A-Za-z0-9-]+$ ]] || { echo "::error::bad TRIAGE_ASSIGNEE"; exit 1; }
+          gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-assignee "$ASSIGNEE"

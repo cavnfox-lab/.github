@@ -1,12 +1,13 @@
-# Reusable build + test workflow. Lives in NotCavnfox/.github.
-# Each fork calls it via `uses: NotCavnfox/.github/.github/workflows/build-test.yml@main`.
+# Reusable build + test workflow. Lives in cavnfox-lab/.github.
+# Each fork calls it pinned to a full commit SHA, for example
+# `uses: cavnfox-lab/.github/.github/workflows/build-test.yml@<full sha>`.
 name: build-test (reusable)
 
 on:
   workflow_call:
     inputs:
       image_name:
-        description: "GHCR image name, e.g. ghcr.io/notcavnfox/seerr"
+        description: "GHCR image name, e.g. ghcr.io/cavnfox-lab/seerr"
         required: true
         type: string
       context:

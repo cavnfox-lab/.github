@@ -24,8 +24,8 @@ existing authorized tooling. Moving code here does not add credential scopes or
 make upstream workflow changes automatically publishable.
 
 Release dispatch, source-SHA/CI/ancestry checks, publisher identity checks, and
-image publication remain in the fork. Do not move them or restore automatic image
-publication as part of this extraction. The existing `build-test.yml` is unchanged.
+image publication stay in each fork (`fork-auto-release.yml`, `fork-release.yml`).
+Do not move them here or restore automatic image publication.
 
 ## Verification
 
@@ -34,7 +34,7 @@ matrix also sets `SYNC_TEST_UPSTREAM_REPO=wizarrrr/wizarr` and
 `SYNC_TEST_BASE_BRANCH=main` to exercise the same actual shell with both callers.
 The tests use only disposable local Git remotes and a fake GitHub CLI.
 
-Caller artifacts are prepared separately with an explicit unfilled SHA marker.
-After this shared revision is reviewed and merged, pin both caller `uses` entries
-to its actual full SHA and run their small contract checks plus existing release
-regressions. Do not publish an unfilled marker or substitute a mutable branch.
+Callers (`wizarr`, `seerr`) pin this workflow to a full commit SHA. After a
+change here is merged, bump each caller's `uses` pin to the new SHA and run its
+contract checks (`test/test-fork-sync.py`) and release regressions
+(`test/test-fork-release.py`). Never point a caller at a branch.

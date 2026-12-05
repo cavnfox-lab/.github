@@ -1,0 +1,6 @@
+{
+  "name": "Fork triage: assign new issues",
+  "description": "Assigns each new issue to the login in the TRIAGE_ASSIGNEE repository variable. No third-party actions.",
+  "iconName": "octicon person",
+  "categories": ["Automation"]
+}
