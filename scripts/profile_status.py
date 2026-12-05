@@ -40,12 +40,12 @@ CAV_TAG = re.compile(r"^v\d+\.\d+\.\d+-cav\.[1-9]\d*$")
 # kind "cav": image built by fork-release.yml from a v<upstream>-cav.N tag.
 # kind "ci":  no image; shows the latest test run on the branch.
 REPOS = [
-    {"name": "holyarrs", "role": "Library manager and request site", "branch": "homelab",
+    {"name": "holyarrs", "role": "Library manager, requests and invites", "branch": "homelab",
      "upstream": "HolyArrs/HolyArrs", "kind": "lab", "workflow": "fork-image.yml",
      "status": "Deployed"},
-    {"name": "wizarr", "role": "Invites for the media server", "branch": "main",
+    {"name": "wizarr", "role": "Earlier invite system", "branch": "main",
      "upstream": "wizarrrr/wizarr", "kind": "cav", "workflow": "fork-release.yml",
-     "status": "Deployed"},
+     "status": "Kept for rollback"},
     {"name": "seerr", "role": "Earlier request site", "branch": "develop",
      "upstream": "seerr-team/seerr", "kind": "cav", "workflow": "fork-release.yml",
      "status": "Kept for rollback"},
