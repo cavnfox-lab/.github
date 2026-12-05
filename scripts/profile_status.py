@@ -31,27 +31,19 @@ END = "<!-- status:end -->"
 UPDATED_PREFIX = "Updated "
 WORKFLOW_URL = f"https://github.com/{ORG}/.github/actions/workflows/profile-status.yml"
 NONE = "—"
-CAV_TAG = re.compile(r"^v\d+\.\d+\.\d+-cav\.[1-9]\d*$")
 
 # What cannot be read from the API is stated here by hand: the role, and
 # whether the private homelab runs the image (the deployment is private).
 # kind "lab": image built by fork-image.yml on each push to the branch,
 #             tagged <VERSION>-lab.<run number>.
-# kind "cav": image built by fork-release.yml from a v<upstream>-cav.N tag.
 # kind "ci":  no image; shows the latest test run on the branch.
 REPOS = [
     {"name": "holyarrs", "role": "Library manager, requests and invites", "branch": "homelab",
      "upstream": "HolyArrs/HolyArrs", "kind": "lab", "workflow": "fork-image.yml",
      "status": "Deployed"},
-    {"name": "wizarr", "role": "Earlier invite system", "branch": "main",
-     "upstream": "wizarrrr/wizarr", "kind": "cav", "workflow": "fork-release.yml",
-     "status": "Kept for rollback"},
-    {"name": "seerr", "role": "Earlier request site", "branch": "develop",
-     "upstream": "seerr-team/seerr", "kind": "cav", "workflow": "fork-release.yml",
-     "status": "Kept for rollback"},
-    {"name": ".github", "role": "This profile and shared CI", "branch": "main",
-     "upstream": None, "kind": "ci", "workflow": "test-sync-upstream.yml",
-     "status": "Shared CI"},
+    {"name": ".github", "role": "This profile and its tests", "branch": "main",
+     "upstream": None, "kind": "ci", "workflow": "test.yml",
+     "status": "Active"},
 ]
 
 
@@ -124,20 +116,6 @@ def collect_repo(cfg: dict) -> dict:
             run = runs[0]
             row["build"] = f"{lab_version(name, run['head_sha'])}-lab.{run['run_number']}"
             row["build_url"], row["build_date"] = run["html_url"], run["created_at"][:10]
-    elif cfg["kind"] == "cav":
-        tags = [t["name"] for t in gh_api(f"repos/{ORG}/{name}/tags?per_page=100", paginate=True)]
-        cav = sorted((t for t in tags if CAV_TAG.match(t)),
-                     key=lambda t: (version_key(t), int(t.rsplit(".", 1)[1])))
-        if not cav:
-            raise LookupFailed(f"{name}: no v<version>-cav.N tag found")
-        row["based_on"] = cav[-1].split("-cav.")[0]
-        runs = gh_api(f"repos/{ORG}/{name}/actions/workflows/{wf}/runs"
-                      f"?status=success&per_page=30")["workflow_runs"]
-        for run in runs:  # newest first; only builds of a -cav.N tag count
-            if CAV_TAG.match(run.get("head_branch") or ""):
-                row["build"] = run["head_branch"]
-                row["build_url"], row["build_date"] = run["html_url"], run["created_at"][:10]
-                break
     elif cfg["kind"] == "ci":
         runs = gh_api(f"repos/{ORG}/{name}/actions/workflows/{wf}/runs"
                       f"?branch={branch}&status=completed&per_page=1")["workflow_runs"]
@@ -161,9 +139,13 @@ def collect_extra(info: dict) -> dict:
             "open_prs": len(pulls)}
 
 
+def active_public(repos: list[dict]) -> dict:
+    """Public repositories that are not archived, by name. Archived ones are skipped."""
+    return {r["name"]: r for r in repos if not r.get("archived") and not r.get("private")}
+
+
 def collect() -> list[dict]:
-    repos = gh_api(f"orgs/{ORG}/repos?type=public&per_page=100", paginate=True)
-    public = {r["name"]: r for r in repos if not r.get("archived") and not r.get("private")}
+    public = active_public(gh_api(f"orgs/{ORG}/repos?type=public&per_page=100", paginate=True))
     rows = []
     for cfg in REPOS:
         if cfg["name"] not in public:

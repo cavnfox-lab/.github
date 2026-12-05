@@ -61,6 +61,34 @@ class RenderBody(unittest.TestCase):
         self.assertEqual(ps.render_body(rows), ps.render_body([dict(r) for r in rows]))
 
 
+class Collect(unittest.TestCase):
+    def test_archived_and_private_repos_are_skipped(self):
+        repos = [{"name": "holyarrs", "default_branch": "homelab"},
+                 {"name": "old", "default_branch": "main", "archived": True},
+                 {"name": "hidden", "default_branch": "main", "private": True},
+                 {"name": "newthing", "default_branch": "main", "archived": False}]
+        self.assertEqual(sorted(ps.active_public(repos)), ["holyarrs", "newthing"])
+
+    def test_unknown_public_repo_and_no_archived_row(self):
+        repos = [{"name": "holyarrs", "default_branch": "homelab"},
+                 {"name": ".github", "default_branch": "main"},
+                 {"name": "old", "default_branch": "main", "archived": True},
+                 {"name": "newthing", "default_branch": "main"}]
+        cfg_rows = {c["name"]: row(name=c["name"]) for c in ps.REPOS}
+        with mock.patch.object(ps, "gh_api", side_effect=[repos, []]), \
+             mock.patch.object(ps, "collect_repo", side_effect=lambda c: cfg_rows[c["name"]]):
+            rows = ps.collect()
+        names = [r["name"] for r in rows]
+        self.assertEqual(names, ["holyarrs", ".github", "newthing"])
+        self.assertEqual(rows[-1]["role"], "Not described yet")
+        self.assertNotIn("old", ps.render_body(rows))
+
+    def test_config_lists_active_repos_only(self):
+        self.assertEqual([c["name"] for c in ps.REPOS], ["holyarrs", ".github"])
+        ci = [c for c in ps.REPOS if c["name"] == ".github"][0]
+        self.assertEqual(ci["workflow"], "test.yml")
+
+
 class UpdatedText(unittest.TestCase):
     def test_replaces_only_between_markers(self):
         new = ps.updated_text(DOC, ps.render_body([row()]), "2026-12-05")

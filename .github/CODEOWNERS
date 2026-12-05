@@ -1,3 +1,3 @@
-# Every change here affects the CI of all forks, so the org owner reviews it.
-# Once a maintainers team exists, add it as a second owner for docs/ and profile/.
+# The org owner reviews every change here.
+# Once a maintainers team exists, add it as a second owner for profile/.
 * @NotCavnfox

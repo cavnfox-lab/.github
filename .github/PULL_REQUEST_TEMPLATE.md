@@ -4,7 +4,7 @@
 
 ## Checks
 
-- [ ] CI is green on this PR
+- [ ] Checks are green, if the repository has any
 - [ ] Tested locally (say how):
 - [ ] Touches workflows, permissions or image publishing (the owner reviews these)
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="180" viewBox="0 0 960 180" role="img" aria-labelledby="t d">
   <title id="t">cavnfox-lab</title>
-  <desc id="d">Forks and shared CI behind a private homelab</desc>
+  <desc id="d">An open-source fork behind a private homelab</desc>
   <rect x="0.5" y="0.5" width="959" height="179" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
   <g fill="none" stroke="#2f8f6b" stroke-width="4" stroke-linecap="round">
     <line x1="70" y1="50" x2="70" y2="130"/>
