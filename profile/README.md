@@ -42,7 +42,9 @@ Updated 2026-12-05 UTC by the [profile workflow](https://github.com/cavnfox-lab/
    everyone else in a fork.
 2. **Pull request.** Open a pull request to `homelab`. Keep it to one fix or
    feature.
-3. **Checks.** holyarrs has no pull request check yet. Pull requests from
+3. **Checks.** A quick check runs on every pull request to `homelab`: vet, a
+   compile and an image build, about three minutes. The full test suite runs
+   when the pull request has the label `full-tests`. Pull requests from
    outside contributors wait for approval before any workflow runs.
 4. **A maintainer merges.** In holyarrs the maintainers team merges. In this
    repository the owner does.
