@@ -10,7 +10,7 @@ guide; for changes to the app itself, follow upstream's guide.
    `fix/<short-topic>` or `feat/<short-topic>`.
 2. Open a pull request back to that working branch. Keep it small: one fix or
    feature per PR.
-3. Any checks that exist must pass and the owner (or the code owner) approves.
+3. Any checks that exist must pass and a maintainer approves.
 4. Merging does not deploy anything. A merged change reaches the homelab only
    after a new image is built and the homelab is updated to it.
 

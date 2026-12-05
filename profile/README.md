@@ -38,12 +38,14 @@ Updated 2026-12-05 UTC by the [profile workflow](https://github.com/cavnfox-lab/
 
 ## How changes flow
 
-1. **Branch.** Fork holyarrs and branch from `homelab`.
+1. **Branch.** Branch from `homelab` in holyarrs: maintainers in the repository,
+   everyone else in a fork.
 2. **Pull request.** Open a pull request to `homelab`. Keep it to one fix or
    feature.
 3. **Checks.** holyarrs has no pull request check yet. Pull requests from
    outside contributors wait for approval before any workflow runs.
-4. **The owner merges.** Only the owner's account merges.
+4. **A maintainer merges.** In holyarrs the maintainers team merges. In this
+   repository the owner does.
 5. **Image build.** Every merge to `homelab` builds a new image.
 6. **The homelab picks it up.** The private homelab pins each image by its
    digest and moves the pin itself. A new build runs there only after that.
