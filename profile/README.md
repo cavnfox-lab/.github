@@ -30,8 +30,8 @@ with the latest stable release of its upstream project.
 <!-- status:start -->
 | Repository | Role | Branch | Upstream | Based on | Upstream stable | Latest build | Built | Open PRs | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| [holyarrs](https://github.com/cavnfox-lab/holyarrs) | Library manager, requests and invites | `homelab` | [HolyArrs/HolyArrs](https://github.com/HolyArrs/HolyArrs) | 1.3.25 | [1.3.27](https://github.com/HolyArrs/HolyArrs/releases/tag/1.3.27) (behind) | [1.3.25-lab.16](https://github.com/cavnfox-lab/holyarrs/actions/runs/47466140690) | 2026-12-05 | [1](https://github.com/cavnfox-lab/holyarrs/pulls) | Deployed |
-| [.github](https://github.com/cavnfox-lab/.github) | This profile and its tests | `main` | — | — | — | [tests passed](https://github.com/cavnfox-lab/.github/actions/runs/47488166318) | 2026-12-05 | [0](https://github.com/cavnfox-lab/.github/pulls) | Active |
+| [holyarrs](https://github.com/cavnfox-lab/holyarrs) | Library manager, requests and invites | `homelab` | [HolyArrs/HolyArrs](https://github.com/HolyArrs/HolyArrs) | 1.3.25 | [1.3.27](https://github.com/HolyArrs/HolyArrs/releases/tag/1.3.27) (behind) | [1.3.25-lab.17](https://github.com/cavnfox-lab/holyarrs/actions/runs/47495664455) | 2026-12-05 | [0](https://github.com/cavnfox-lab/holyarrs/pulls) | Deployed |
+| [.github](https://github.com/cavnfox-lab/.github) | This profile and its tests | `main` | — | — | — | [tests passed](https://github.com/cavnfox-lab/.github/actions/runs/47495929443) | 2026-12-05 | [0](https://github.com/cavnfox-lab/.github/pulls) | Active |
 
 Updated 2026-12-05 UTC by the [profile workflow](https://github.com/cavnfox-lab/.github/actions/workflows/profile-status.yml).
 <!-- status:end -->
