@@ -1,0 +1,54 @@
+# Rewrites the status table in profile/README.md (between the status markers)
+# from public repository data, and commits only when the table changed.
+# Uses only the preinstalled gh CLI and Python; no secrets, no third-party
+# actions besides checkout.
+#
+# No loop: a push made with the workflow's GITHUB_TOKEN does not start new
+# workflow runs, so the bot's own commit does not retrigger this workflow.
+name: profile-status
+
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/profile_status.py
+      - "profile/**"
+
+permissions: {}
+
+concurrency:
+  group: profile-status
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'cavnfox-lab/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # Keeps the token in git config (the default) so the last step can push.
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Regenerate the status table
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/profile_status.py
+
+      - name: Commit and push if it changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- profile/README.md; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/README.md
+          git commit -m "docs(profile): refresh status table"
+          git push origin HEAD:main

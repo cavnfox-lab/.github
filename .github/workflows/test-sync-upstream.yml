@@ -30,3 +30,4 @@ jobs:
         env:
           SYNC_TEST_UPSTREAM_REPO: ${{ matrix.upstream_repo }}
           SYNC_TEST_BASE_BRANCH: ${{ matrix.base_branch }}
+      - run: python -m unittest discover -s test -p "test_profile_status.py" -v
