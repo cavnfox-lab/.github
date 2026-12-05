@@ -53,7 +53,10 @@ Updated 2026-12-05 UTC by the [profile workflow](https://github.com/cavnfox-lab/
    digest and moves the pin itself. A new build runs there only after that.
 
 Upstream releases are merged in, never rebased, so holyarrs keeps upstream's
-history.
+history. A daily workflow does it by itself: when upstream ships a new stable
+release it merges it into `homelab`, checks the result and starts the image
+build. If the release conflicts with our patches it stops, and a maintainer
+merges that release by hand.
 
 ## How builds are named
 
