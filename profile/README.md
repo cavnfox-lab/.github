@@ -30,12 +30,13 @@ with the latest stable release of its upstream project.
 <!-- status:start -->
 | Repository | Role | Branch | Upstream | Based on | Upstream stable | Latest build | Built | Open PRs | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| [holyarrs](https://github.com/cavnfox-lab/holyarrs) | Library manager, requests and invites | `homelab` | [HolyArrs/HolyArrs](https://github.com/HolyArrs/HolyArrs) | 1.3.28 | [1.3.32](https://github.com/HolyArrs/HolyArrs/releases/tag/1.3.32) (behind) | [1.3.28-lab.26](https://github.com/cavnfox-lab/holyarrs/actions/runs/47699865155) | 2026-12-06 | [0](https://github.com/cavnfox-lab/holyarrs/pulls) | Deployed |
+| [holyarrs](https://github.com/cavnfox-lab/holyarrs) | Library manager, requests and invites | `homelab` | [HolyArrs/HolyArrs](https://github.com/HolyArrs/HolyArrs) | 1.3.32 | [1.3.32](https://github.com/HolyArrs/HolyArrs/releases/tag/1.3.32) (current) | [1.3.32-lab.28](https://github.com/cavnfox-lab/holyarrs/actions/runs/48827049373) | 2026-12-11 | [0](https://github.com/cavnfox-lab/holyarrs/pulls) | Deployed |
 | [.github](https://github.com/cavnfox-lab/.github) | This profile and its tests | `main` | — | — | — | [tests passed](https://github.com/cavnfox-lab/.github/actions/runs/47537660682) | 2026-12-05 | [0](https://github.com/cavnfox-lab/.github/pulls) | Active |
+| [notcinema-bot](https://github.com/cavnfox-lab/notcinema-bot) | Not described yet | `main` | — | — | — | — | — | [0](https://github.com/cavnfox-lab/notcinema-bot/pulls) | — |
 | [silo-server](https://github.com/cavnfox-lab/silo-server) | Not described yet | `main` | — | — | — | — | — | [0](https://github.com/cavnfox-lab/silo-server/pulls) | — |
 | [silo-tv](https://github.com/cavnfox-lab/silo-tv) | Not described yet | `main` | — | — | — | — | — | [0](https://github.com/cavnfox-lab/silo-tv/pulls) | — |
 
-Updated 2026-12-08 UTC by the [profile workflow](https://github.com/cavnfox-lab/.github/actions/workflows/profile-status.yml).
+Updated 2026-12-11 UTC by the [profile workflow](https://github.com/cavnfox-lab/.github/actions/workflows/profile-status.yml).
 <!-- status:end -->
 
 ## How changes flow
