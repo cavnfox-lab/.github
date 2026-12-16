@@ -30,7 +30,7 @@ with the latest stable release of its upstream project.
 <!-- status:start -->
 | Repository | Role | Branch | Upstream | Based on | Upstream stable | Latest build | Built | Open PRs | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| [holyarrs](https://github.com/cavnfox-lab/holyarrs) | Library manager, requests and invites | `homelab` | [HolyArrs/HolyArrs](https://github.com/HolyArrs/HolyArrs) | 1.3.32 | [1.4.2](https://github.com/HolyArrs/HolyArrs/releases/tag/1.4.2) (behind) | [1.3.32-lab.28](https://github.com/cavnfox-lab/holyarrs/actions/runs/48827049373) | 2026-12-11 | [0](https://github.com/cavnfox-lab/holyarrs/pulls) | Deployed |
+| [holyarrs](https://github.com/cavnfox-lab/holyarrs) | Library manager, requests and invites | `homelab` | [HolyArrs/HolyArrs](https://github.com/HolyArrs/HolyArrs) | 1.4.2 | [1.4.3](https://github.com/HolyArrs/HolyArrs/releases/tag/1.4.3) (behind) | [1.4.2-lab.29](https://github.com/cavnfox-lab/holyarrs/actions/runs/49717699343) | 2026-12-16 | [0](https://github.com/cavnfox-lab/holyarrs/pulls) | Deployed |
 | [.github](https://github.com/cavnfox-lab/.github) | This profile and its tests | `main` | — | — | — | [tests passed](https://github.com/cavnfox-lab/.github/actions/runs/47537660682) | 2026-12-05 | [0](https://github.com/cavnfox-lab/.github/pulls) | Active |
 | [notcinema-bot](https://github.com/cavnfox-lab/notcinema-bot) | Not described yet | `main` | — | — | — | — | — | [0](https://github.com/cavnfox-lab/notcinema-bot/pulls) | — |
 | [silo-server](https://github.com/cavnfox-lab/silo-server) | Not described yet | `main` | — | — | — | — | — | [0](https://github.com/cavnfox-lab/silo-server/pulls) | — |
